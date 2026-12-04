@@ -1,19 +1,14 @@
-class Shape:
-    def area(self):
-        print("Undefined")
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
 
-class Square(Shape):
-    def __init__(self, side):
-        self.side = side
-    def area(self):
-        print("Square:", self.side * self.side)
+    def __add__(self, other):  # __add__
+        return Point(self.x + other.x, self.y + other.y)
 
-class Circle(Shape):
-    def __init__(self, r):
-        self.r = r
-    def area(self):
-        print("Circle:", 3.14 * self.r * self.r)
+    def __str__(self):  # __str__
+        return f"({self.x}, {self.y})"
 
-shapes = [Square(9), Circle(8)]  # e.g. 4, 3
-for s in shapes:
-    s.area()
+p1 = Point(6, 9)
+p2 = Point(4, 7)
+print(p1 + p2)
